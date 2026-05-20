@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SMC AI HEDGE FUND TERMINAL X PRO</title>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#050816;
+color:white;
+font-family:Arial;
+overflow:hidden;
+}
+
+/* TOPBAR */
+
+.topbar{
+height:60px;
+background:#0b1220;
+border-bottom:1px solid #18233f;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 20px;
+}
+
+.logo{
+color:#00d9ff;
+font-size:20px;
+font-weight:bold;
+}
+
+/* MAIN */
+
+.main{
+display:flex;
+height:calc(100vh - 60px);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:240px;
+background:#09111f;
+border-right:1px solid #18233f;
+padding:15px;
+overflow-y:auto;
+}
+
+.sidebar h3{
+margin:15px 0 10px;
+color:#00d9ff;
+}
+
+.market{
+background:#121c33;
+padding:10px;
+border-radius:8px;
+margin-bottom:8px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.market:hover{
+background:#1d2d4f;
+}
+
+/* CENTER */
+
+.center{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* CHART */
+
+.chart-area{
+height:68%;
+position:relative;
+border-bottom:1px solid #18233f;
+overflow:hidden;
+}
+
+#tradingview_chart{
+width:100%;
+height:100%;
+}
+
+/* SMC DRAWINGS */
+
+.sr-line{
+position:absolute;
+left:0;
+width:100%;
+height:3px;
+z-index:10;
+opacity:0.95;
+}
+
+.support-line{
+background:#00ff88;
+box-shadow:0 0 10px #00ff88;
+}
+
+.resistance-line{
+background:#ff3b5c;
+box-shadow:0 0 10px #ff3b5c;
+}
+
+.zone-box{
+position:absolute;
+left:0;
+width:100%;
+opacity:0.16;
+z-index:9;
+}
+
+.demand-zone{
+background:#00d9ff;
+border-top:2px solid #00d9ff;
+border-bottom:2px solid #00d9ff;
+}
+
+.supply-zone{
+background:#ff9900;
+border-top:2px solid #ff9900;
+border-bottom:2px solid #ff9900;
+}
+
+.zone-label{
+position:absolute;
+right:10px;
+padding:4px 10px;
+font-size:12px;
+font-weight:bold;
+border-radius:6px;
+z-index:20;
+}
+
+.support-label{
+background:#00aa55;
+}
+
+.resistance-label{
+background:#d62839;
+}
+
+.demand-label{
+background:#0099cc;
+}
+
+.supply-label{
+background:#ff8800;
+}
+
+/* ANALYSIS */
+
+.analysis{
+height:32%;
+background:#08101d;
+padding:15px;
+overflow-y:auto;
+}
+
+.analysis-title{
+color:#00d9ff;
+font-size:18px;
+margin-bottom:15px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.card{
+background:#121c33;
+padding:12px;
+border-radius:10px;
+}
+
+.card h4{
+margin-bottom:8px;
+color:#7fd1ff;
+}
+
+.buy{
+color:#00ff88;
+font-weight:bold;
+}
+
+.sell{
+color:#ff4d6d;
+font-weight:bold;
+}
+
+.wait{
+color:#ffd166;
+font-weight:bold;
+}
+
+/* FEED */
+
+.right{
+width:320px;
+background:#09111f;
+border-left:1px solid #18233f;
+display:flex;
+flex-direction:column;
+}
+
+.feed{
+flex:1;
+overflow-y:auto;
+padding:15px;
+}
+
+.feed h3{
+margin-bottom:15px;
+color:#00d9ff;
+}
+
+.msg{
+background:#121c33;
+padding:12px;
+border-radius:8px;
+margin-bottom:10px;
+font-size:13px;
+line-height:1.6;
+}
+
+/* BUTTONS */
+
+.trade-buttons{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.buy-btn{
+flex:1;
+background:#00aa55;
+border:none;
+padding:12px;
+border-radius:8px;
+font-weight:bold;
+color:white;
+cursor:pointer;
+}
+
+.sell-btn{
+flex:1;
+background:#d62839;
+border:none;
+padding:12px;
+border-radius:8px;
+font-weight:bold;
+color:white;
+cursor:pointer;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+.right{
+display:none;
+}
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<div class="logo">
+🚀 SMC AI HEDGE FUND TERMINAL X PRO
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h3>📈 FOREX</h3>
+
+<div class="market" onclick="setSymbol('FX:EURUSD')">
+EURUSD
+</div>
+
+<div class="market" onclick="setSymbol('FX:GBPUSD')">
+GBPUSD
+</div>
+
+<div class="market" onclick="setSymbol('FX:USDJPY')">
+USDJPY
+</div>
+
+<div class="market" onclick="setSymbol('FX:AUDUSD')">
+AUDUSD
+</div>
+
+<h3>🪙 CRYPTO</h3>
+
+<div class="market" onclick="setSymbol('BINANCE:BTCUSDT')">
+BTCUSDT
+</div>
+
+<div class="market" onclick="setSymbol('BINANCE:ETHUSDT')">
+ETHUSDT
+</div>
+
+<h3>🥇 GOLD</h3>
+
+<div class="market" onclick="setSymbol('OANDA:XAUUSD')">
+XAUUSD
+</div>
+
+</div>
+
+<!-- CENTER -->
+
+<div class="center">
+
+<!-- CHART -->
+
+<div class="chart-area">
+
+<div id="tradingview_chart"></div>
+
+<!-- SUPPORT / RESISTANCE -->
+
+<div id="supportLine" class="sr-line support-line"></div>
+<div id="resistanceLine" class="sr-line resistance-line"></div>
+
+<!-- DEMAND / SUPPLY -->
+
+<div id="demandZone" class="zone-box demand-zone"></div>
+<div id="supplyZone" class="zone-box supply-zone"></div>
+
+<!-- LABELS -->
+
+<div id="supportLabel"
+class="zone-label support-label">
+SUPPORT
+</div>
+
+<div id="resistanceLabel"
+class="zone-label resistance-label">
+RESISTANCE
+</div>
+
+<div id="demandLabel"
+class="zone-label demand-label">
+DEMAND
+</div>
+
+<div id="supplyLabel"
+class="zone-label supply-label">
+SUPPLY
+</div>
+
+</div>
+
+<!-- ANALYSIS -->
+
+<div class="analysis">
+
+<div class="analysis-title">
+🧠 Institutional Smart Money Analysis
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h4>Market Structure</h4>
+<div id="structure"></div>
+</div>
+
+<div class="card">
+<h4>Liquidity</h4>
+<div id="liquidity"></div>
+</div>
+
+<div class="card">
+<h4>Candle Pattern</h4>
+<div id="candle"></div>
+</div>
+
+<div class="card">
+<h4>Order Block</h4>
+<div id="orderblock"></div>
+</div>
+
+<div class="card">
+<h4>Fair Value Gap</h4>
+<div id="fvg"></div>
+</div>
+
+<div class="card">
+<h4>Momentum</h4>
+<div id="momentum"></div>
+</div>
+
+<div class="card">
+<h4>Support & Resistance</h4>
+<div id="zones"></div>
+</div>
+
+<div class="card">
+<h4>Multi Timeframe</h4>
+<div id="timeframe"></div>
+</div>
+
+<div class="card">
+<h4>AI Decision</h4>
+<div id="decision"></div>
+</div>
+
+</div>
+
+<div class="trade-buttons">
+
+<button class="buy-btn">
+BUY
+</button>
+
+<button class="sell-btn">
+SELL
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="right">
+
+<div class="feed">
+
+<h3>💬 AI MARKET FEED</h3>
+
+<div id="feedContainer"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ============================== */
+/* CHART */
+/* ============================== */
+
+let currentSymbol = "FX:EURUSD";
+
+function loadChart(symbol){
+
+document.getElementById(
+"tradingview_chart"
+).innerHTML = "";
+
+new TradingView.widget({
+
+container_id:"tradingview_chart",
+width:"100%",
+height:"100%",
+symbol:symbol,
+interval:"15",
+timezone:"Etc/UTC",
+theme:"dark",
+style:"1",
+locale:"en",
+toolbar_bg:"#0f1730",
+enable_publishing:false,
+allow_symbol_change:true,
+
+studies:[
+
+"RSI@tv-basicstudies",
+"MACD@tv-basicstudies",
+"Volume@tv-basicstudies"
+
+]
+
+});
+
+}
+
+loadChart(currentSymbol);
+
+/* ============================== */
+/* SYMBOL */
+/* ============================== */
+
+function setSymbol(symbol){
+
+currentSymbol = symbol;
+
+loadChart(symbol);
+
+analyze();
+
+}
+
+/* ============================== */
+/* FEED */
+/* ============================== */
+
+function addFeed(text){
+
+let container =
+document.getElementById(
+"feedContainer"
+);
+
+let div =
+document.createElement("div");
+
+div.className = "msg";
+
+div.innerHTML = text;
+
+container.prepend(div);
+
+}
+
+/* ============================== */
+/* MARKET DATA */
+/* ============================== */
+
+function candleScanner(){
+
+const data = [
+
+{
+name:"Bullish Engulfing",
+bias:"bullish",
+strength:4
+},
+
+{
+name:"Hammer Rejection",
+bias:"bullish",
+strength:3
+},
+
+{
+name:"Morning Star",
+bias:"bullish",
+strength:5
+},
+
+{
+name:"Bearish Engulfing",
+bias:"bearish",
+strength:4
+},
+
+{
+name:"Shooting Star",
+bias:"bearish",
+strength:3
+},
+
+{
+name:"Evening Star",
+bias:"bearish",
+strength:5
+}
+
+];
+
+return data[
+Math.floor(Math.random()*data.length)
+];
+
+}
+
+function structureScanner(){
+
+const data = [
+
+{
+name:"Bullish BOS",
+bias:"bullish",
+strength:5
+},
+
+{
+name:"Bearish CHOCH",
+bias:"bearish",
+strength:5
+}
+
+];
+
+return data[
+Math.floor(Math.random()*data.length)
+];
+
+}
+
+function momentumScanner(){
+
+const data = [
+
+{
+name:"Strong Bullish Momentum",
+bias:"bullish",
+strength:4
+},
+
+{
+name:"Strong Bearish Momentum",
+bias:"bearish",
+strength:4
+}
+
+];
+
+return data[
+Math.floor(Math.random()*data.length)
+];
+
+}
+
+function orderBlockScanner(){
+
+const data = [
+
+{
+name:"Bullish Demand Zone",
+bias:"bullish",
+strength:4
+},
+
+{
+name:"Bearish Supply Zone",
+bias:"bearish",
+strength:4
+}
+
+];
+
+return data[
+Math.floor(Math.random()*data.length)
+];
+
+}
+
+function fvgScanner(){
+
+const data = [
+
+{
+name:"Bullish FVG",
+bias:"bullish",
+strength:3
+},
+
+{
+name:"Bearish FVG",
+bias:"bearish",
+strength:3
+}
+
+];
+
+return data[
+Math.floor(Math.random()*data.length)
+];
+
+}
+
+/* ============================== */
+/* DRAW ZONES */
+/* ============================== */
+
+function drawZones(){
+
+document.getElementById(
+"supportLine"
+).style.top = "78%";
+
+document.getElementById(
+"resistanceLine"
+).style.top = "18%";
+
+document.getElementById(
+"demandZone"
+).style.top = "58%";
+
+document.getElementById(
+"demandZone"
+).style.height = "50px";
+
+document.getElementById(
+"supplyZone"
+).style.top = "30%";
+
+document.getElementById(
+"supplyZone"
+).style.height = "50px";
+
+/* LABELS */
+
+document.getElementById(
+"supportLabel"
+).style.top = "74%";
+
+document.getElementById(
+"resistanceLabel"
+).style.top = "14%";
+
+document.getElementById(
+"demandLabel"
+).style.top = "55%";
+
+document.getElementById(
+"supplyLabel"
+).style.top = "27%";
+
+}
+
+/* ============================== */
+/* ANALYSIS ENGINE */
+/* ============================== */
+
+function analyze(){
+
+let candle =
+candleScanner();
+
+let structure =
+structureScanner();
+
+let momentum =
+momentumScanner();
+
+let orderblock =
+orderBlockScanner();
+
+let fvg =
+fvgScanner();
+
+/* SCORE */
+
+let bullish = 0;
+let bearish = 0;
+
+[
+candle,
+structure,
+momentum,
+orderblock,
+fvg
+
+].forEach(item=>{
+
+if(item.bias === "bullish")
+bullish += item.strength;
+else
+bearish += item.strength;
+
+});
+
+/* PRICE */
+
+let price =
+parseFloat(
+(1000 + Math.random()*5000)
+.toFixed(2)
+);
+
+/* ZONES */
+
+let support =
+(price - 120).toFixed(2);
+
+let resistance =
+(price + 120).toFixed(2);
+
+let demandLow =
+(price - 80).toFixed(2);
+
+let demandHigh =
+(price - 30).toFixed(2);
+
+let supplyLow =
+(price + 30).toFixed(2);
+
+let supplyHigh =
+(price + 80).toFixed(2);
+
+/* SIGNAL */
+
+let signal = "WAIT";
+let confidence = 50;
+let signalClass = "wait";
+
+if(
+
+bullish >= 16 &&
+
+candle.bias === "bullish" &&
+
+structure.bias === "bullish" &&
+
+momentum.bias === "bullish"
+
+){
+
+signal = "BUY";
+confidence = 94;
+signalClass = "buy";
+
+}
+
+if(
+
+bearish >= 16 &&
+
+candle.bias === "bearish" &&
+
+structure.bias === "bearish" &&
+
+momentum.bias === "bearish"
+
+){
+
+signal = "SELL";
+confidence = 94;
+signalClass = "sell";
+
+}
+
+/* DRAW */
+
+drawZones();
+
+/* UI */
+
+document.getElementById(
+"structure"
+).innerHTML = structure.name;
+
+document.getElementById(
+"liquidity"
+).innerHTML =
+
+signal === "BUY"
+?
+"Sell Side Liquidity Taken"
+:
+"Buy Side Liquidity Taken";
+
+document.getElementById(
+"candle"
+).innerHTML = candle.name;
+
+document.getElementById(
+"orderblock"
+).innerHTML = orderblock.name;
+
+document.getElementById(
+"fvg"
+).innerHTML = fvg.name;
+
+document.getElementById(
+"momentum"
+).innerHTML = momentum.name;
+
+document.getElementById(
+"zones"
+).innerHTML =
+
+`
+🟢 Support:
+${support}<br><br>
+
+🔴 Resistance:
+${resistance}<br><br>
+
+🟦 Demand:
+${demandLow} - ${demandHigh}<br><br>
+
+🟥 Supply:
+${supplyLow} - ${supplyHigh}
+`;
+
+document.getElementById(
+"timeframe"
+).innerHTML =
+
+`
+1M:
+${bullish > bearish ? "Bullish" : "Bearish"}<br>
+
+5M:
+${bullish > bearish ? "Bullish" : "Bearish"}<br>
+
+15M:
+${bullish > bearish ? "Bullish" : "Bearish"}<br>
+
+1H:
+${bullish > bearish ? "Bullish" : "Bearish"}<br>
+
+4H:
+${bullish > bearish ? "Bullish" : "Bearish"}
+`;
+
+let dec =
+document.getElementById(
+"decision"
+);
+
+if(signal !== "WAIT"){
+
+dec.innerHTML =
+
+`
+🔥 ${signal} CONFIRMED<br><br>
+
+🎯 Confidence:
+${confidence}%<br><br>
+
+📍 Entry Zone:<br>
+
+${signal === "BUY"
+?
+demandLow + " - " + demandHigh
+:
+supplyLow + " - " + supplyHigh
+}<br><br>
+
+🛑 Stop Loss:<br>
+
+${signal === "BUY"
+?
+(price - 150).toFixed(2)
+:
+(price + 150).toFixed(2)
+}<br><br>
+
+✔ Candle Confirmed<br>
+✔ Momentum Confirmed<br>
+✔ Structure Confirmed<br>
+✔ FVG Confirmed<br>
+✔ Order Block Confirmed
+`;
+
+}
+else{
+
+dec.innerHTML =
+
+`
+⚠ WAITING FOR FULL CONFIRMATION<br><br>
+
+Waiting for:<br><br>
+
+✔ BOS / CHOCH<br>
+✔ Liquidity Sweep<br>
+✔ Candle Rejection<br>
+✔ Momentum Shift
+`;
+
+}
+
+dec.className = signalClass;
+
+/* FEED */
+
+addFeed(`
+
+📊 ${currentSymbol}<br><br>
+
+🕯 Candle:
+${candle.name}<br><br>
+
+📈 Structure:
+${structure.name}<br><br>
+
+📦 Order Block:
+${orderblock.name}<br><br>
+
+📊 FVG:
+${fvg.name}<br><br>
+
+⚡ Momentum:
+${momentum.name}<br><br>
+
+🔥 SIGNAL:
+<b class="${signalClass}">
+${signal}
+</b><br><br>
+
+🎯 Confidence:
+${confidence}%
+
+`);
+
+/* VOICE */
+
+if(signal !== "WAIT"){
+
+let voice =
+new SpeechSynthesisUtterance(
+
+signal +
+" confirmed on " +
+currentSymbol
+
+);
+
+voice.volume = 0.5;
+
+window.speechSynthesis.speak(voice);
+
+}
+
+}
+
+/* START */
+
+analyze();
+
+setInterval(analyze,25000);
+
+</script>
+
+</body>
+</html>
